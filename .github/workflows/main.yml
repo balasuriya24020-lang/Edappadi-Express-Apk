@@ -1,26 +1,48 @@
-Fix my GitHub Actions Android APK build workflow for my project Edappadi Express.
 
-Repository: "balasuriya24020-lang/Edappadi-Express-"
+name: Edappadi Express APK Build
 
-Current error:
-"Invalid workflow file: .github/workflows/main.yml#L1"
+"on":
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
-Requirements:
+jobs:
+  build:
+    runs-on: ubuntu-latest
 
-1. Inspect the entire project structure.
-2. Fix all YAML syntax and GitHub Actions workflow validation errors.
-3. Remove or replace the old test-only workflow.
-4. Create a valid workflow at ".github/workflows/build-android-apk.yml".
-5. Use "workflow_dispatch" and "push" triggers.
-6. Set up Java and Node.js.
-7. Install project dependencies.
-8. Build the Android application using Capacitor and Gradle.
-9. Generate a working APK.
-10. Upload the APK using GitHub Actions Artifacts.
-11. Make sure the workflow is valid and all file paths are correct.
-12. Do not create a fake APK or use echo commands as a substitute for building.
-13. Preserve the existing Edappadi Express HTML, design, and functionality.
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-Deliver a complete working GitHub Actions workflow and explain how to download the APK from Actions Artifacts.
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-Do not stop at testing. Fix the actual errors.
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build HTML
+        run: |
+          npm run build
+          npx cap sync android
+
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: EDAPPADI-EXPRESS-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          
