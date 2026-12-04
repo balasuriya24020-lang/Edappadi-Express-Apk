@@ -1,0 +1,26 @@
+Fix my GitHub Actions Android APK build workflow for my project Edappadi Express.
+
+Repository: "balasuriya24020-lang/Edappadi-Express-"
+
+Current error:
+"Invalid workflow file: .github/workflows/main.yml#L1"
+
+Requirements:
+
+1. Inspect the entire project structure.
+2. Fix all YAML syntax and GitHub Actions workflow validation errors.
+3. Remove or replace the old test-only workflow.
+4. Create a valid workflow at ".github/workflows/build-android-apk.yml".
+5. Use "workflow_dispatch" and "push" triggers.
+6. Set up Java and Node.js.
+7. Install project dependencies.
+8. Build the Android application using Capacitor and Gradle.
+9. Generate a working APK.
+10. Upload the APK using GitHub Actions Artifacts.
+11. Make sure the workflow is valid and all file paths are correct.
+12. Do not create a fake APK or use echo commands as a substitute for building.
+13. Preserve the existing Edappadi Express HTML, design, and functionality.
+
+Deliver a complete working GitHub Actions workflow and explain how to download the APK from Actions Artifacts.
+
+Do not stop at testing. Fix the actual errors.
